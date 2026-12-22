@@ -1,0 +1,2 @@
+# dmkgen
+Bullet-Hell generator
