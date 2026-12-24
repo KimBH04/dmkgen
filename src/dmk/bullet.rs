@@ -10,6 +10,7 @@ pub struct Bullet {
     x: f32,
     y: f32,
     radian: f32,
+    alive: bool,
 }
 
 impl Bullet {
@@ -26,7 +27,8 @@ impl Bullet {
             },
             x,
             y,
-            radian: radian.rem_euclid(std::f32::consts::TAU)
+            radian: radian.rem_euclid(std::f32::consts::TAU),
+            alive: true,
         }
     }
 
@@ -50,5 +52,9 @@ impl Bullet {
                 return (rx - px).powi(2) + (ry - py).powi(2) < radius * radius;
             }
         }
+    }
+
+    pub fn is_alive(&self) -> bool {
+        self.alive
     }
 }
